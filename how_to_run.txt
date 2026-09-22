@@ -1,0 +1,49 @@
+# GameQuest RPG Engine - Database Management Project
+
+A comprehensive WPF Desktop application integrated with a MySQL database, featuring a complete RPG engine management system with CRUD operations, market transactions, inventory management, and advanced analytical reporting.
+
+## 📋 Prerequisites
+
+To run this project, you must have the following installed:
+1. **Visual Studio 2022** (with ".NET Desktop Development" workload)
+2. **.NET SDK 6.0** or later
+3. **MySQL Server** (via XAMPP, WAMP, or standalone installer)
+4. **MySQL Workbench** (recommended for database setup)
+
+## 🗄️ Database Setup (CRITICAL)
+
+Follow these steps in order to initialize the database:
+1. Open **MySQL Workbench** and connect to your local server.
+2. Open and execute **`tablo1.sql`**. This will drop the old database (if it exists) and create a clean `gamequest_db` schema with all necessary tables.
+3. Open and execute **`insert1.sql`**. This will insert initial data (users, characters, items, etc.) and calculate realistic stat bonuses for all items based on their rarities.
+4. Open and execute **`insert2.sql`**. This will insert the remaining data (enemies, market info, etc.) and run a final script to automatically balance all characters' stats (HP, Mana, STR, AGI, INT, XP) based on their levels.
+
+> [!IMPORTANT]
+> If your MySQL `root` user has a password, you MUST update the connection string in the following file before running the app:
+> `GameQuestApp/DatabaseManager.cs` (Line 10)
+
+## 🚀 How to Run
+
+1. Open the solution file `GameQuestApp.sln` in **Visual Studio**.
+2. Right-click the project in Solution Explorer and select **"Restore NuGet Packages"**.
+3. Press **F5** or click the **Start** button to build and run the application.
+
+## 🔑 Login Credentials
+
+### Admin Access
+*   **Username:** `admin_user`
+*   **Password:** `hashed_pass123`
+*   *Note: Admin has access to the "Admin Panel" and can manage all users and items.*
+
+### Player Access (Example)
+*   **Username:** `bloodMage663`
+*   **Password:** `1406`
+*   *Note: This user has 9996 gold to test the Market and Inventory systems.*
+
+## 🛠️ Key Features
+*   **Characters View:** Full CRUD (Create, Read, Update, Delete) for RPG characters.
+*   **Inventory System:** Real-time equipment management (Equip/Unequip items).
+*   **Market System:** Transaction-based shopping experience with database logs.
+*   **Admin Panel:** User management and item creation/market listing.
+*   **Advanced Queries:** 8 complex analytical queries (JOINs, Aggregations, Window Functions).
+

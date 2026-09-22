@@ -1,0 +1,35 @@
+## Ignore Visual Studio & .NET temporary files, build outputs, and user settings
+
+# User-specific files
+*.rsuser
+*.suo
+*.user
+*.userosv
+*.sln.docstates
+*.userprefs
+
+# Build results / Binaries
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Bb]in/
+[Oo]bj/
+[Lls]og/
+[Lls]ogs/
+
+# Visual Studio 2015/2017/2019/2022 cache directory
+.vs/
+
+# Temporary / Local log files
+error.txt
+error2.txt
+*.log
+*.tmp
+
+# Operating System files
+Thumbs.db
+Desktop.ini
+.DS_Store

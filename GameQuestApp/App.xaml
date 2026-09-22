@@ -1,0 +1,252 @@
+<Application x:Class="GameQuestApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Dark" PrimaryColor="DeepPurple" SecondaryColor="Teal" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--              COLOR SYSTEM                   -->
+            <!-- ═══════════════════════════════════════════ -->
+            <SolidColorBrush x:Key="BgPrimary"      Color="#090B13"/>
+            <SolidColorBrush x:Key="BgSecondary"    Color="#0F1119"/>
+            <SolidColorBrush x:Key="BgCard"         Color="#141726"/>
+            <SolidColorBrush x:Key="BgSidebar"      Color="#0B0D17"/>
+            <SolidColorBrush x:Key="BgHover"        Color="#1A1E30"/>
+            <SolidColorBrush x:Key="AccentCyan"     Color="#00E5FF"/>
+            <SolidColorBrush x:Key="AccentPurple"   Color="#7C3AED"/>
+            <SolidColorBrush x:Key="AccentPink"     Color="#EC4899"/>
+            <SolidColorBrush x:Key="AccentGreen"    Color="#10B981"/>
+            <SolidColorBrush x:Key="AccentGold"     Color="#F59E0B"/>
+            <SolidColorBrush x:Key="TextPrimary"    Color="#F1F5F9"/>
+            <SolidColorBrush x:Key="TextSecondary"  Color="#94A3B8"/>
+            <SolidColorBrush x:Key="TextMuted"      Color="#475569"/>
+            <SolidColorBrush x:Key="BorderColor"    Color="#1E2235"/>
+            <SolidColorBrush x:Key="BorderAccent"   Color="#2A2E45"/>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--            DATAGRID STYLES                  -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Style TargetType="DataGrid" BasedOn="{StaticResource MaterialDesignDataGrid}">
+                <Setter Property="Background"                Value="#0F1119"/>
+                <Setter Property="RowBackground"             Value="#0F1119"/>
+                <Setter Property="AlternatingRowBackground"  Value="#141726"/>
+                <Setter Property="Foreground"                Value="#E2E8F0"/>
+                <Setter Property="BorderThickness"           Value="1"/>
+                <Setter Property="BorderBrush"               Value="#1E2235"/>
+                <Setter Property="RowHeight"                 Value="52"/>
+                <Setter Property="ColumnHeaderHeight"        Value="44"/>
+                <Setter Property="HeadersVisibility"         Value="Column"/>
+                <Setter Property="GridLinesVisibility"       Value="Horizontal"/>
+                <Setter Property="HorizontalGridLinesBrush"  Value="#1A1E30"/>
+                <Setter Property="SelectionMode"             Value="Single"/>
+            </Style>
+
+            <Style TargetType="DataGridColumnHeader" BasedOn="{StaticResource MaterialDesignDataGridColumnHeader}">
+                <Setter Property="Background"    Value="#090B13"/>
+                <Setter Property="Foreground"    Value="#00E5FF"/>
+                <Setter Property="FontWeight"    Value="Bold"/>
+                <Setter Property="FontSize"      Value="11"/>
+                <Setter Property="Padding"       Value="14,0"/>
+                <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                <Setter Property="BorderBrush"   Value="#1E2235"/>
+            </Style>
+
+            <Style TargetType="DataGridRow" BasedOn="{StaticResource MaterialDesignDataGridRow}">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Background" Value="#1A1E30"/>
+                    </Trigger>
+                    <Trigger Property="IsSelected" Value="True">
+                        <Setter Property="Background" Value="#1B2C4F"/>
+                        <Setter Property="Foreground" Value="#FFFFFF"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <Style TargetType="DataGridCell" BasedOn="{StaticResource MaterialDesignDataGridCell}">
+                <Setter Property="BorderThickness" Value="0"/>
+                <Setter Property="Padding"         Value="14,0"/>
+                <Setter Property="FontSize"        Value="13"/>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--            STAT CARD STYLE                  -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Style x:Key="StatCardStyle" TargetType="Border">
+                <Setter Property="Width"           Value="175"/>
+                <Setter Property="Height"          Value="88"/>
+                <Setter Property="CornerRadius"    Value="14"/>
+                <Setter Property="Margin"          Value="0,0,14,0"/>
+                <Setter Property="Background"      Value="#141726"/>
+                <Setter Property="BorderBrush"     Value="#1E2235"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Cursor"          Value="Hand"/>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="BorderBrush" Value="#00E5FF"/>
+                        <Setter Property="Background"  Value="#1A1E30"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--         SIDEBAR BUTTON STYLE                -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Style x:Key="SidebarButtonStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                <Setter Property="Height"                   Value="44"/>
+                <Setter Property="Margin"                   Value="10,2"/>
+                <Setter Property="Padding"                  Value="15,0"/>
+                <Setter Property="HorizontalAlignment"      Value="Stretch"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="Foreground"               Value="#64748B"/>
+                <Setter Property="Background"               Value="Transparent"/>
+                <Setter Property="FontSize"                 Value="13.5"/>
+                <Setter Property="FontWeight"               Value="SemiBold"/>
+                <Setter Property="BorderThickness"          Value="0,0,0,0"/>
+                <Setter Property="BorderBrush"              Value="Transparent"/>
+                <Setter Property="ClipToBounds"             Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border x:Name="bd" Background="{TemplateBinding Background}"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    CornerRadius="10" Padding="{TemplateBinding Padding}">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                            <ControlTemplate.Triggers>
+                                <Trigger Property="IsMouseOver" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#1A1E30"/>
+                                    <Setter TargetName="bd" Property="BorderBrush" Value="#2A2E45"/>
+                                    <Setter TargetName="bd" Property="BorderThickness" Value="1"/>
+                                </Trigger>
+                                <Trigger Property="IsPressed" Value="True">
+                                    <Setter TargetName="bd" Property="Background" Value="#1B2C4F"/>
+                                </Trigger>
+                            </ControlTemplate.Triggers>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <Trigger Property="IsMouseOver" Value="True">
+                        <Setter Property="Foreground" Value="#F1F5F9"/>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- Active sidebar button (set in code-behind) -->
+            <Style x:Key="SidebarButtonActiveStyle" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatButton}">
+                <Setter Property="Height"                   Value="44"/>
+                <Setter Property="Margin"                   Value="10,2"/>
+                <Setter Property="Padding"                  Value="15,0"/>
+                <Setter Property="HorizontalAlignment"      Value="Stretch"/>
+                <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                <Setter Property="Foreground"               Value="#00E5FF"/>
+                <Setter Property="Background"               Value="#0F2A3F"/>
+                <Setter Property="FontSize"                 Value="13.5"/>
+                <Setter Property="FontWeight"               Value="Bold"/>
+                <Setter Property="BorderThickness"          Value="0"/>
+                <Setter Property="ClipToBounds"             Value="False"/>
+                <Setter Property="Template">
+                    <Setter.Value>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}" CornerRadius="10"
+                                    Padding="{TemplateBinding Padding}" BorderBrush="#00E5FF" BorderThickness="1">
+                                <ContentPresenter VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--         ANIMATED ACTION BUTTON              -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Style x:Key="AnimatedActionButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignRaisedButton}">
+                <Setter Property="MinHeight"             Value="40"/>
+                <Setter Property="Padding"               Value="18,0"/>
+                <Setter Property="Margin"                Value="5"/>
+                <Setter Property="FontWeight"            Value="Bold"/>
+                <Setter Property="FontSize"              Value="13"/>
+                <Setter Property="ClipToBounds"          Value="False"/>
+                <Setter Property="RenderTransformOrigin" Value="0.5,0.5"/>
+                <Setter Property="RenderTransform">
+                    <Setter.Value>
+                        <ScaleTransform ScaleX="1" ScaleY="1"/>
+                    </Setter.Value>
+                </Setter>
+                <Style.Triggers>
+                    <EventTrigger RoutedEvent="MouseEnter">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1.04" Duration="0:0:0.12"/>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1.04" Duration="0:0:0.12"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                    <EventTrigger RoutedEvent="MouseLeave">
+                        <BeginStoryboard>
+                            <Storyboard>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleX" To="1.0" Duration="0:0:0.12"/>
+                                <DoubleAnimation Storyboard.TargetProperty="RenderTransform.ScaleY" To="1.0" Duration="0:0:0.12"/>
+                            </Storyboard>
+                        </BeginStoryboard>
+                    </EventTrigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--         GRADIENT PAGE TITLE STYLE           -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Style x:Key="GradientPageTitle" TargetType="TextBlock">
+                <Setter Property="FontSize"   Value="28"/>
+                <Setter Property="FontWeight" Value="Bold"/>
+                <Setter Property="Margin"     Value="0,0,0,20"/>
+                <Setter Property="Foreground">
+                    <Setter.Value>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#00E5FF" Offset="0"/>
+                            <GradientStop Color="#7C3AED" Offset="1"/>
+                        </LinearGradientBrush>
+                    </Setter.Value>
+                </Setter>
+            </Style>
+
+            <!-- ═══════════════════════════════════════════ -->
+            <!--       FADE-IN PANEL ANIMATION               -->
+            <!-- ═══════════════════════════════════════════ -->
+            <Style x:Key="FadeInGridStyle" TargetType="Grid">
+                <Style.Triggers>
+                    <Trigger Property="IsVisible" Value="True">
+                        <Trigger.EnterActions>
+                            <BeginStoryboard>
+                                <Storyboard>
+                                    <DoubleAnimation Storyboard.TargetProperty="Opacity" From="0" To="1" Duration="0:0:0.35"/>
+                                    <ThicknessAnimation Storyboard.TargetProperty="Margin" From="0,25,0,0" To="0,0,0,0" Duration="0:0:0.35">
+                                        <ThicknessAnimation.EasingFunction>
+                                            <CubicEase EasingMode="EaseOut"/>
+                                        </ThicknessAnimation.EasingFunction>
+                                    </ThicknessAnimation>
+                                </Storyboard>
+                            </BeginStoryboard>
+                        </Trigger.EnterActions>
+                    </Trigger>
+                </Style.Triggers>
+            </Style>
+
+            <!-- ScrollBar slim dark style -->
+            <Style TargetType="ScrollBar">
+                <Setter Property="Width"      Value="6"/>
+                <Setter Property="Background" Value="Transparent"/>
+            </Style>
+
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
