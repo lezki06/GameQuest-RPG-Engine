@@ -7,7 +7,7 @@ namespace GameQuestApp
 {
     public class DatabaseManager
     {
-        private string connectionString = "server=localhost;user=root;password=duhan123;database=gamequest_db;port=3306";
+        private string connectionString = "server=localhost;user=root;password=YOUR_PASSWORD;database=gamequest_db;port=3306";
 
         public MySqlConnection GetConnection()
         {

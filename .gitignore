@@ -29,7 +29,8 @@ error2.txt
 *.log
 *.tmp
 
-# Operating System files
+# Operating System & Office files
+*.docx
 Thumbs.db
 Desktop.ini
 .DS_Store
