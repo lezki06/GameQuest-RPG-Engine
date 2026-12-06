@@ -83,7 +83,7 @@ Before starting the application, initialize the MySQL database in the following 
 ### Quick Run
 1. Clone the repository:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/GameQuest-RPG-Engine.git
+   git clone https://github.com/lezki06/GameQuest-RPG-Engine.git
    ```
 2. Open `GameQuestApp/GameQuestApp.csproj` (or solution file) in **Visual Studio**.
 3. Restore NuGet packages (Right-click project -> **Restore NuGet Packages**).
